@@ -1,0 +1,4 @@
+name: hysys-companion
+version: 1.0.0
+description: Aspen HYSYS through the engine of the installed HYSYS Companion app. Adds the usage guide skill; add the engine with `hermes mcp add` (see README).
+author: Woojin Go

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "hysys-companion": {
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "call",
+        "%LOCALAPPDATA%\\Programs\\HYSYS AI Companion\\hysys-sidecar.exe",
+        "--mcp-bridge",
+        "--headless"
+      ]
+    }
+  }
+}

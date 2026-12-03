@@ -1,0 +1,20 @@
+{
+  "name": "hysys-companion",
+  "version": "1.0.0",
+  "description": "Aspen HYSYS work through the engine of the installed HYSYS Companion app: build a case from words, check the open case, try a change on a copy and ask the owner to apply it, run studies and Dynamics. Needs Windows, Aspen HYSYS and the HYSYS Companion app.",
+  "author": {
+    "name": "Woojin Go",
+    "url": "https://github.com/wjgoarxiv"
+  },
+  "homepage": "https://github.com/wjgoarxiv/hysys-companion-plugin",
+  "repository": "https://github.com/wjgoarxiv/hysys-companion-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "hysys",
+    "aspen",
+    "process-simulation",
+    "chemical-engineering",
+    "mcp",
+    "dynamics"
+  ]
+}
