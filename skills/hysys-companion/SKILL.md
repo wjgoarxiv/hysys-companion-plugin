@@ -54,3 +54,10 @@ user to install the app and start the session again.
 
 A structural change (adding or removing a unit) stops in `needs_confirm`: explain it to the
 user, then call `change_request_confirm` before asking to apply.
+
+`change_request_trial` solves a value change on a copy: `trial.copy_check` lists each stream value
+that moved, before and after. If it says the copy is still solving, wait for its study with
+`study_get`. Only values `studies_catalog` marks writable can be changed in a study. A study can
+watch a stream's dew point at its own pressure (DewPoint) and its margin (DewPointMargin, stream
+temperature minus dew point); they are computed on each run's copy and cannot be changed. To wait for a study, call
+`study_get` with wait_s set (up to 55 s) again until it is done; do not sleep in a shell.
