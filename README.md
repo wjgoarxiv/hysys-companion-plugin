@@ -118,6 +118,7 @@ The nine cases below are demonstration cases built for testing; the numbers come
 | 7 | `fpso_fuel_gas_conditioning.hsc` | Can the gas turbines run on fuel gas with the preheater E-400 bypassed? | 3 studies / 30 runs (30 converged) | Without preheat the KO drum liquid is 688 kg/h (limit 300 kg/h). All 16 combinations studied exceed the limit (563 to 2,330 kg/h) |
 | 8 | `ccs_co2_compression.hsc` | In winter, is it safe if the E-503 outlet falls to 20 °C (no liquid CO2, compressor limits)? | 2 studies plus 1 copy run inside the change trial / 29 runs (29 converged) | At E-503 outlet 20 °C: V-503 liquid 0, dew-point margin 10.52 °C (requirement 10 °C). Feasible range is E-503 outlet 20 to 35 °C and CO2 100 to 130 t/h. Recommended setpoint 25 °C |
 | 9 | `fsru_regas_recondenser.hsc` | Can the FSRU run at 100 t/h night send-out and 12 t/h BOG during STS without venting, and does 1,000 kPa in the recondenser help? | 2 studies plus 1 copy run inside the change trial / 65 runs (65 converged) | Zero vent in all 64 study runs. The real limit is K-601 at 742.9 kW with 12 t/h BOG (700 kW rating); at 1,000 kPa it is over from 10 t/h, so keep 800 kPa |
+| 10 | `saf_hp_lp_flash_stabilization_dyn.hsc` | Can a SAF (HEFA/FT C8–C14) two-stage flash train be built from words, converted to Dynamics, and tested under valve + level-SP steps? | New case + Dynamics prepare + 300 s Dynamics run (all converged / PASS) | Steady-state recovers 97.0 wt% (77,317.7 kg/h) as liquid SAF. In the 300 s Dynamics run, VLV-100 step (60 % at 30 s) stays stable and LIC-V-100 SP step (50 → 55 % at 150 s) raises V-100 level smoothly to 54.0 % with zero overshoot |
 
 ### HYSYS PFD of each case
 
@@ -132,6 +133,7 @@ The nine cases below are demonstration cases built for testing; the numbers come
 | 7 | <a href="assets/cases/fpso_fuel_gas_conditioning.png"><img src="assets/cases/fpso_fuel_gas_conditioning.png" width="860" alt="Aspen HYSYS V11 PFD of fpso_fuel_gas_conditioning.hsc"></a><br>**Fuel gas conditioning with the preheater bypassed** (`fpso_fuel_gas_conditioning.hsc`)<br>High-pressure gas from before dew point control (7,000 kPa, 35 °C, 1,100 kgmole/h) goes through hot water preheater E-400 (outlet 70 °C), pressure control valve PCV-400 (2,800 kPa), fuel gas KO drum V-400, electric superheater E-401 (outlet 60 °C), and on to three gas turbines. Currently the PCV-400 outlet is 47.8 °C (vapour fraction 1.0), V-400 liquid is 0 kg/h and E-401 duty is 196.0 kW. Equipment data: E-401 rated 450 kW (maximum outlet 90 °C), V-400 liquid handling capacity 300 kg/h, total turbine fuel demand about 1,100 kgmole/h (900-1,200). |
 | 8 | <a href="assets/cases/ccs_co2_compression.png"><img src="assets/cases/ccs_co2_compression.png" width="860" alt="Aspen HYSYS V11 PFD of ccs_co2_compression.hsc"></a><br>**CO2 compression for CCS in winter** (`ccs_co2_compression.hsc`)<br>Captured CO2 (150 kPa, 40 °C, 125 t/h, 95.5 % CO2 with N2, methane and ethane impurities) is compressed in four stages by K-501 to K-504, passing a seawater cooler (E-501 to E-504) and a KO drum (V-501 to V-503) at each stage, and sent as dense phase at 15,000 kPa. At the design point the E-503 outlet is 30 °C and the fourth-stage suction is 4,720 kPa and 30.0 °C. Equipment conditions: each stage's suction gas must be at least 10 °C above its dew point, V-503 has no design for liquid CO2, K-504 motor 3,000 kW, four-stage total power limit 14,000 kW. |
 | 9 | <a href="assets/cases/fsru_regas_recondenser.png"><img src="assets/cases/fsru_regas_recondenser.png" width="860" alt="Aspen HYSYS V11 PFD of fsru_regas_recondenser.hsc"></a><br>**FSRU regasification: night turndown and ship-to-ship transfer** (`fsru_regas_recondenser.hsc`)<br>Cargo LNG 400 t/h (120 kPa, -161.2 °C) → booster pump P-601 → 800 kPa. Cargo BOG 9 t/h (120 kPa, -130 °C, 14 mol% N₂) → compressor K-601 → 800 kPa. Both mix in the recondenser (MIX-601 + V-601), then HP pump P-602 takes it to 9,500 kPa and seawater vaporizer E-601 sends it out at 5 °C. Base: send-out 409 t/h, vent 0 kg/h, P-601 238.4 kW, P-602 2,956.1 kW, K-601 557.2 kW, E-601 75,946.5 kW. Ratings: P-601 400 kW, P-602 3,500 kW, K-601 700 kW, E-601 90 MW. |
+| 10 | <a href="assets/cases/saf_hp_lp_flash_dynamics.png"><img src="assets/cases/saf_hp_lp_flash_dynamics.png" width="860" alt="300 s Aspen HYSYS Dynamics transient response of saf_hp_lp_flash_stabilization_dyn.hsc"></a><br>**SAF two-stage flash stabilization (Steady-State + 300 s Dynamics)** (`saf_hp_lp_flash_stabilization_dyn.hsc`)<br>Built from words on v0.10.54 with Peng-Robinson: SAF hydroprocessing effluent (`SAF_Feed`, 50 °C, 4,500 kPa, 1,000 kgmol/h, 79,724.8 kg/h; H2/C1/C3/C6 + C8–C14 paraffins) → inlet valve `VLV-100` (4,000 kPa) → HP separator `V-100` (`H2_Recycle_Gas` 1,918.2 kg/h + `HP_SAF_Liquid` 77,806.6 kg/h) → letdown valve `VLV-101` (450 kPa) → LP stabilizer drum `V-101` (`LP_Fuel_Gas` 489.0 kg/h + `LP_SAF_Liquid`) → product valve `VLV-102` (200 kPa, `SAF_Product` 77,317.7 kg/h, 97.0 wt% recovery). `dynamics_ready=true` and `dynamics_prepare` added overhead gas valves (`V-100-H2_Recycle_Gas-V`, `V-101-LP_Fuel_Gas-V`) and auto level controllers (`LIC-V-100`, `LIC-V-101`), then ran a 300 s transient study in Aspen HYSYS Dynamics. |
 
 ### Details
 
@@ -400,6 +402,35 @@ In the study, the range that meets all of dew-point margin at least 10 °C, K-50
 Night change (LNG 150 t/h): vent 0, send-out 159 t/h, P-601 89.4 kW, P-602 1,178.7 kW, E-601 28,324.2 kW.
 
 **Interpretation.** All 64 runs had zero vent, so the lowest send-out sits at the study's lower bound (LNG 100 t/h) and the effect of 1,000 kPa cannot be told apart in this range. The real limit is the compressor: at 12 t/h BOG, K-601 needs 742.9 kW against its 700 kW rating, and at 1,000 kPa it is over from 10 t/h (713.3 kW). The memo recommends keeping 800 kPa and recalibrating the model against plant vent events before re-evaluating. Limits: V-601 is an adiabatic equilibrium flash with no contact efficiency or heat ingress, and pump and compressor efficiencies are fixed regardless of flow.
+
+</details>
+
+<details>
+<summary><b>10. SAF two-stage flash stabilization (Steady-State + 300 s Dynamics)</b> · End-to-end creation from words, Dynamics conversion, and valve/level step transient simulation</summary>
+
+`saf_hp_lp_flash_stabilization_dyn.hsc`
+
+**Situation.** A process engineer wants to test end-to-end Sustainable Aviation Fuel (HEFA/FT C8–C14) modeling in Aspen HYSYS V11 — from natural-language flowsheet creation and steady-state mass balance through automatic Dynamics conversion and a 300-second control-loop disturbance run.
+
+**What the agent ran.** Built on v0.10.54 with explicit owner approval at each HYSYS-mutating gate:
+- `new_case_from_words(dynamics_ready=True)` → copy-check converged in 48 s → `request_open_new_case` (owner approved) → `case_overview` verified 0.00 kg/h mass balance closure.
+- `dynamics_readiness` confirmed all 9 units ready (`VLV-100`, `VLV-101`, `VLV-102`, two overhead gas valves, `V-100`, `V-101`, `LIC-V-100`, `LIC-V-101`).
+- `dynamics_prepare` (owner approved) converted a copy to `saf_hp_lp_flash_stabilization_dyn.hsc` (`PASS`, P/F specs + `LIC-V-100`/`LIC-V-101` auto PID tuning written and readback-verified) → `request_open_dynamics_case` (owner approved).
+- `request_dynamics_run` (owner approved) ran 300 s in Aspen HYSYS Dynamics with two scheduled steps: `VLV-100` opening to 60 % at `t = 30 s`, then `LIC-V-100` level setpoint from 50 % to 55 % at `t = 150 s`, recording 8 variables and exporting the 8-panel plot via `dynamics_run_figure`.
+
+**Results.**
+
+| Signal | Initial (`t = 0 s`) | End (`t = 300 s`) | Dynamic behavior |
+|---|---:|---:|---|
+| `VLV-100 Opening` | 50.0 % | 60.0 % | Stepped at `t = 30 s`; brief pulse in `V-100` pressure, immediately stable at 40.00 bar |
+| `LIC-V-100 Output` | 50.0 % | ~32.0 % | Proportional drop to 40 % at `t = 150 s`, integral action reaches ~31.7 % around `t = 270 s` then begins recovery |
+| `V-100 Level` | 50.0 % | ~54.0 % | Smooth monotonic rise toward 55 % setpoint with zero overshoot |
+| `V-100 Pressure` | 40.00 bar | ~40.17 bar | Gentle +0.17 bar rise as liquid holdup compresses vapor space |
+| `V-101 Level` / `Pressure` | 50.0 % / 4.50 bar | ~47.5 % / ~4.27 bar | Downstream LP drum level and pressure dip while HP drum accumulates holdup |
+| `LIC-V-101 Output` | 50.0 % | ~38.2 % | Product valve gradually throttles to protect LP drum level |
+| `SAF_Product Mass Flow` | 77,318 kg/h | ~56,500 kg/h | Temporary ~27 % dip during HP drum accumulation before settling back |
+
+**Interpretation.** The entire workflow from natural-language description to converged steady-state mass balance (97.0 wt% SAF recovery), automated Dynamics preparation, and 300-second closed-loop PID transient response ran smoothly end to end. Scope note: automatic `dynamics_prepare` currently covers valve and separator trains (adding coolers, compressors, or columns requires manual Dynamics setup).
 
 </details>
 
