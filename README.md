@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/plugin-v1.0.0-7aa2f7?labelColor=16161e" alt="Plugin version 1.0.0">
+  <img src="https://img.shields.io/badge/plugin-v1.0.1-7aa2f7?labelColor=16161e" alt="Plugin version 1.0.1">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-7aa2f7?labelColor=16161e" alt="Windows 10, 11">
   <img src="https://img.shields.io/badge/license-Apache--2.0-7aa2f7?labelColor=16161e" alt="Apache-2.0">
 </p>
@@ -497,6 +497,18 @@ cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe
 <summary>The tools do not show up, or the connection fails.</summary>
 
 Check that `%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe` exists. If it does not, install the app and restart the AI tool.
+</details>
+
+<details>
+<summary>Antigravity CLI (<code>agy</code>) lists hysys-companion but shows no tools.</summary>
+
+Antigravity shares one budget between skills, workflows, agents and MCP tools. When many skills sit in the default `~/.gemini/skills` folder, it drops the MCP tools first. Move that folder somewhere else (or remove the link to it) and list it in `~/.gemini/config/skills.json` instead, then restart `agy`:
+
+```json
+{"entries": [{"path": "/path/to/your/skills"}]}
+```
+
+Your skills keep working, and the HYSYS Companion tools come back.
 </details>
 
 <details>

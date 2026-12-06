@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/plugin-v1.0.0-7aa2f7?labelColor=16161e" alt="플러그인 버전 1.0.0">
+  <img src="https://img.shields.io/badge/plugin-v1.0.1-7aa2f7?labelColor=16161e" alt="플러그인 버전 1.0.1">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-7aa2f7?labelColor=16161e" alt="Windows 10, 11">
   <img src="https://img.shields.io/badge/license-Apache--2.0-7aa2f7?labelColor=16161e" alt="Apache-2.0">
 </p>
@@ -496,6 +496,18 @@ cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe
 <summary>도구가 보이지 않거나 연결에 실패해요.</summary>
 
 `%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe` 가 있는지 확인하세요. 없으면 앱을 설치하고 AI 도구를 다시 시작하세요.
+</details>
+
+<details>
+<summary>Antigravity CLI(<code>agy</code>)에 hysys-companion은 보이는데 도구가 하나도 없어요.</summary>
+
+Antigravity는 스킬, 워크플로, 에이전트, MCP 도구를 한 한도 안에서 함께 불러와요. 기본 폴더 `~/.gemini/skills`에 스킬이 많으면 MCP 도구부터 빠져요. 그 폴더를 다른 곳으로 옮기거나 링크를 지운 뒤, `~/.gemini/config/skills.json`에 경로를 적고 `agy`를 다시 시작하세요.
+
+```json
+{"entries": [{"path": "/path/to/your/skills"}]}
+```
+
+스킬은 그대로 쓸 수 있고, HYSYS Companion 도구도 다시 보여요.
 </details>
 
 <details>

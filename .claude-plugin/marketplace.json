@@ -9,7 +9,7 @@
       "name": "hysys-companion",
       "source": "./",
       "description": "Aspen HYSYS work through the engine of the installed HYSYS Companion app: build a case from words, check the open case, try a change on a copy and ask the owner to apply it, run studies and Dynamics. Needs Windows, Aspen HYSYS and the HYSYS Companion app.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Woojin Go",
         "url": "https://github.com/wjgoarxiv"
