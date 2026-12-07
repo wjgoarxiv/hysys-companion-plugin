@@ -97,11 +97,12 @@ HYSYS Companion 연결됐어? 지금 열린 케이스가 뭐야?
 | 말이나 템플릿으로 새 케이스 만들기 | `new_case_from_words`, `new_case_from_template` → 승인 후 열기 |
 | 열린 케이스 바꾸기 | `change_request_create` → `change_request_trial`(사본에서 시험) → 승인 후 적용 |
 | 되돌리기와 버전 | `request_revert_change`, `versions_list`, `version_diff` |
+| PFD 아이콘 배치 정리 | `pfd_tidy_preview` → `request_pfd_tidy`(승인 후 새 `_vN.hsc`로 저장) |
 | 스윕과 케이스 매트릭스 | `study_from_words`, `study_create_and_start`, `study_get` |
 | Dynamics | `dynamics_readiness`, `dynamics_prepare`, `request_dynamics_run` |
 | 결과 파일 | `export_streams`, `export_report`, `export_study` |
 
-도구는 모두 46개예요. 목록과 쓰는 순서는 [`skills/hysys-companion/SKILL.md`](skills/hysys-companion/SKILL.md)에 있어요.
+도구는 모두 50개예요. 목록과 쓰는 순서는 [`skills/hysys-companion/SKILL.md`](skills/hysys-companion/SKILL.md)에 있어요.
 
 ## 운용 사례
 
@@ -438,7 +439,7 @@ TEG 25 % 감소안(40 → 30 kgmole/h, 입구 30 °C): 건조 가스 수분 65.6
 
 이 저장소를 읽고 있는 AI 코딩 에이전트라면 이 부분을 순서대로 따르고, 사용자에게는 사용자의 언어로 보고하세요. ([English](README.md#are-you-an-agent))
 
-**이 저장소는.** 얇은 플러그인이에요. 설정 파일과 짧은 스킬 안내만 들어 있어요. 도구 46개는 사용자의 Windows PC에 설치된 HYSYS Companion 데스크톱 앱의 엔진에서 나오고, 로컬 stdio MCP 서버로 실행돼요.
+**이 저장소는.** 얇은 플러그인이에요. 설정 파일과 짧은 스킬 안내만 들어 있어요. 도구 50개는 사용자의 Windows PC에 설치된 HYSYS Companion 데스크톱 앱의 엔진에서 나오고, 로컬 stdio MCP 서버로 실행돼요.
 
 ```text
 cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe" --mcp-bridge --headless

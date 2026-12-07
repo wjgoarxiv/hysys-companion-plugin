@@ -50,6 +50,7 @@ in `~/.gemini/skills`: tell the user to list that folder in `~/.gemini/config/sk
 | A new case from a template | `new_case_templates`, `new_case_from_template`, then `request_open_new_case` |
 | Change the open case | `change_request_create`, `change_request_params` if it needs inputs, `change_request_trial`, then `request_apply_change` |
 | Undo a change or go back | `request_revert_change`, `versions_list`, `version_diff`, `request_restore_version` |
+| Tidy the PFD icon layout | `pfd_tidy_preview` (read-only layout), then `request_pfd_tidy` (writes a new `_vN.hsc`; the original stays) |
 | A sweep or a case matrix | `studies_catalog`, `study_from_words`, `study_create_and_start`, `study_get` |
 | Dynamics | `dynamics_readiness`, `dynamics_prepare`, `request_open_dynamics_case`, `request_dynamics_run`, `dynamics_run_figure` |
 | A file to share | `export_streams`, `export_report`, `export_study` |

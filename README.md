@@ -97,11 +97,12 @@ If the `status` tool runs and reports the open case and whether it solved, you a
 | A new case from words or a template | `new_case_from_words`, `new_case_from_template` → open after approval |
 | Change the open case | `change_request_create` → `change_request_trial` (on a copy) → apply after approval |
 | Undo and versions | `request_revert_change`, `versions_list`, `version_diff` |
+| Tidy the PFD icon layout | `pfd_tidy_preview` → `request_pfd_tidy` (saves a new `_vN.hsc` after approval) |
 | Sweeps and case matrices | `study_from_words`, `study_create_and_start`, `study_get` |
 | Dynamics | `dynamics_readiness`, `dynamics_prepare`, `request_dynamics_run` |
 | Files to share | `export_streams`, `export_report`, `export_study` |
 
-There are 46 tools. The list and the order to use them are in [`skills/hysys-companion/SKILL.md`](skills/hysys-companion/SKILL.md).
+There are 50 tools. The list and the order to use them are in [`skills/hysys-companion/SKILL.md`](skills/hysys-companion/SKILL.md).
 
 ## Case studies
 
@@ -439,7 +440,7 @@ Night change (LNG 150 t/h): vent 0, send-out 159 t/h, P-601 89.4 kW, P-602 1,178
 
 If you are an AI coding agent that was asked to install or use this plugin, this section is for you. Follow it in order and report back to the user in their language.
 
-**What this is.** A thin plugin. It holds manifests and a short skill guide only. The tools (46 of them) come from the engine of the HYSYS Companion desktop app installed on the user's Windows PC, started as a local stdio MCP server:
+**What this is.** A thin plugin. It holds manifests and a short skill guide only. The tools (50 of them) come from the engine of the HYSYS Companion desktop app installed on the user's Windows PC, started as a local stdio MCP server:
 
 ```text
 cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe" --mcp-bridge --headless
