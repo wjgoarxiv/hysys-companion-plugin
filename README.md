@@ -137,7 +137,7 @@ The nine cases below are demonstration cases built for testing; the numbers come
 | 8 | <a href="assets/cases/ccs_co2_compression.png"><img src="assets/cases/ccs_co2_compression.png" width="860" alt="Aspen HYSYS V11 PFD of ccs_co2_compression.hsc"></a><br>**CO2 compression for CCS in winter** (`ccs_co2_compression.hsc`)<br>Captured CO2 (150 kPa, 40 °C, 125 t/h, 95.5 % CO2 with N2, methane and ethane impurities) is compressed in four stages by K-501 to K-504, passing a seawater cooler (E-501 to E-504) and a KO drum (V-501 to V-503) at each stage, and sent as dense phase at 15,000 kPa. At the design point the E-503 outlet is 30 °C and the fourth-stage suction is 4,720 kPa and 30.0 °C. Equipment conditions: each stage's suction gas must be at least 10 °C above its dew point, V-503 has no design for liquid CO2, K-504 motor 3,000 kW, four-stage total power limit 14,000 kW. |
 | 9 | <a href="assets/cases/fsru_regas_recondenser.png"><img src="assets/cases/fsru_regas_recondenser.png" width="860" alt="Aspen HYSYS V11 PFD of fsru_regas_recondenser.hsc"></a><br>**FSRU regasification: night turndown and ship-to-ship transfer** (`fsru_regas_recondenser.hsc`)<br>Cargo LNG 400 t/h (120 kPa, -161.2 °C) → booster pump P-601 → 800 kPa. Cargo BOG 9 t/h (120 kPa, -130 °C, 14 mol% N₂) → compressor K-601 → 800 kPa. Both mix in the recondenser (MIX-601 + V-601), then HP pump P-602 takes it to 9,500 kPa and seawater vaporizer E-601 sends it out at 5 °C. Base: send-out 409 t/h, vent 0 kg/h, P-601 238.4 kW, P-602 2,956.1 kW, K-601 557.2 kW, E-601 75,946.5 kW. Ratings: P-601 400 kW, P-602 3,500 kW, K-601 700 kW, E-601 90 MW. |
 | 10 | <a href="assets/cases/saf_hp_lp_flash_dynamics.png"><img src="assets/cases/saf_hp_lp_flash_dynamics.png" width="860" alt="300 s Aspen HYSYS Dynamics transient response of saf_hp_lp_flash_stabilization_dyn.hsc"></a><br>**SAF two-stage flash stabilization (Steady-State + 300 s Dynamics)** (`saf_hp_lp_flash_stabilization_dyn.hsc`)<br>Built from words on v0.10.54 with Peng-Robinson: SAF hydroprocessing effluent (`SAF_Feed`, 50 °C, 4,500 kPa, 1,000 kgmol/h, 79,724.8 kg/h; H2/C1/C3/C6 + C8–C14 paraffins) → inlet valve `VLV-100` (4,000 kPa) → HP separator `V-100` (`H2_Recycle_Gas` 1,918.2 kg/h + `HP_SAF_Liquid` 77,806.6 kg/h) → letdown valve `VLV-101` (450 kPa) → LP stabilizer drum `V-101` (`LP_Fuel_Gas` 489.0 kg/h + `LP_SAF_Liquid`) → product valve `VLV-102` (200 kPa, `SAF_Product` 77,317.7 kg/h, 97.0 wt% recovery). `dynamics_ready=true` and `dynamics_prepare` added overhead gas valves (`V-100-H2_Recycle_Gas-V`, `V-101-LP_Fuel_Gas-V`) and auto level controllers (`LIC-V-100`, `LIC-V-101`), then ran a 300 s transient study in Aspen HYSYS Dynamics. |
-| 11 | <a href="assets/cases/guyana_fpso_production.png"><img src="assets/cases/guyana_fpso_production.png" width="860" alt="Aspen HYSYS V11 PFD of guyana_deepwater_fpso_production_v2.hsc after the flowsheet tidy: six subsea lines on the left, separation, gas compression and injection to the right"></a><br>**Deepwater FPSO production facility, after the flowsheet tidy** (`guyana_deepwater_fpso_production.hsc`)<br>From the left: six production lines (subsea flowline FL-* then riser RS-*, each 2,600 kmol/h at 160 bar and 85 °C), production header MIX-100, inlet choke VLV-100 (21 bar), three-phase separators V-100/V-101/V-102 (21, 6 and 1.8 bar, with heaters E-100 to 80 °C and E-101 to 90 °C between them), crude cooler E-102 (45 °C) and export pump P-100. Gas is compressed by K-100 (6.2 bar), K-101 (21 bar) and K-102 (70 bar, 9,917 kW), with a 40 °C cooler and a scrubber after each stage, then TEE-100 splits it into fuel gas and gas injection (K-103 to 180 bar, K-104 to 350 bar). The bottom row is the seawater injection pumps P-101/P-102 (310 bar). The picture is `_v2.hsc` after **Tidy flowsheet** placed the 129 icons in 27 columns, captured in HYSYS V11; units, connections and values did not change. Known limits: the riser elevation of +1,700 m did not reach the solve (RS-N1 drops only 1.1 bar), TEE-100 split 50/50, and the seawater flow went in as 100 kmol/h. TEG dehydration (X-100) was left out so the case would converge. |
+| 11 | <a href="assets/cases/guyana_fpso_production.png"><img src="assets/cases/guyana_fpso_production.png" width="860" alt="Aspen HYSYS V11 PFD of guyana_deepwater_fpso_production_v2.hsc after the flowsheet tidy: six subsea lines on the left, separation, gas compression and injection to the right"></a><br>**Deepwater FPSO production facility, after the flowsheet tidy** (`guyana_deepwater_fpso_production.hsc`)<br>From the left: six production lines (subsea flowline FL-* then riser RS-*, each 2,600 kmol/h at 160 bar and 85 °C), production header MIX-100, inlet choke VLV-100 (21 bar), three-phase separators V-100/V-101/V-102 (21, 6 and 1.8 bar, with heaters E-100 to 80 °C and E-101 to 90 °C between them), crude cooler E-102 (45 °C) and export pump P-100. Gas is compressed by K-100 (6.2 bar), K-101 (21 bar) and K-102 (70 bar, 9,917 kW), with a 40 °C cooler and a scrubber after each stage, then TEE-100 splits it into fuel gas and gas injection (K-103 to 180 bar, K-104 to 350 bar). The bottom row is the seawater injection pumps P-101/P-102 (310 bar). The picture is `_v2.hsc` after **Tidy flowsheet** placed the 129 icons in 27 columns, captured in HYSYS V11; units, connections and values did not change. Three values are off: the riser elevation of +1,700 m did not reach the solve (RS-N1 drops only 1.1 bar), TEE-100 splits 50/50, and the seawater flow went in as 100 kmol/h. Case 11 under Details has the full account. TEG dehydration (X-100) was left out so the case would converge. |
 
 ### Details
 
@@ -435,6 +435,43 @@ Night change (LNG 150 t/h): vent 0, send-out 159 t/h, P-601 89.4 kW, P-602 1,178
 | `SAF_Product Mass Flow` | 77,318 kg/h | ~56,500 kg/h | Temporary ~27 % dip during HP drum accumulation before settling back |
 
 **Interpretation.** The entire workflow from natural-language description to converged steady-state mass balance (97.0 wt% SAF recovery), automated Dynamics preparation, and 300-second closed-loop PID transient response ran smoothly end to end. Scope note: automatic `dynamics_prepare` currently covers valve and separator trains (adding coolers, compressors, or columns requires manual Dynamics setup).
+
+</details>
+
+<details>
+<summary><b>11. Deepwater FPSO production facility: built from words, then tidied</b> · Can a whole deepwater FPSO be built from words with public data, and its PFD tidied?</summary>
+
+`guyana_deepwater_fpso_production.hsc` (after the tidy, `guyana_deepwater_fpso_production_v2.hsc`)
+
+**Situation.** The request was one case covering the whole facility, from the seabed to the topsides, based on public data for a deepwater FPSO (Liza Unity class: 220,000 bopd oil, 400 MMscfd gas, 250,000 bwpd water injection, about 1,700 m water depth, six 12-inch production lines with steel lazy-wave risers). The subsea pipes were to be close to real dimensions, and the PFD was to be tidied at the end.
+
+**Design input.**
+- Fluid: Peng-Robinson, 16 components (N2, CO2, C1 to C10, n-C15, n-C20, H2O). A 31.9 API crude with about 26 mol% produced water.
+- Subsea: six production lines from three drill centres, each 2,600 kmol/h at 160 bar and 85 °C. Flowlines of 3,600 to 6,600 m (elevation +50 to +150 m), then risers of 2,700 m (elevation +1,700 m). Every pipe has 0.273 m inside diameter, 0.3238 m outside diameter, 0.000046 m roughness and 10 segments.
+- Topsides: inlet choke to 21 bar, three three-phase separator stages (21, 6 and 1.8 bar), crude cooling to 45 °C and an export pump to 4 bar, three gas compression stages (6.2, 21 and 70 bar, each with a 40 °C cooler and a scrubber), a fuel gas split, two gas injection stages (180 and 350 bar) and seawater injection at 310 bar.
+
+**What the agent ran.** `new_case_from_words` made the draft; the agent answered the app's questions with `new_case_answer` and revised the draft a few times with `new_case_revise`. Once the copy solve converged it filed `request_open_new_case`, and a person approved it in the app. It then previewed the new layout with `pfd_tidy_preview` and filed `request_pfd_tidy`, approved the same way. Finally it tried to fix the riser elevation and the TEE-100 split with `change_request_create` and `change_request_trial`.
+- Component splitter X-100, standing in for TEG dehydration, kept the copy check from finishing, so it was removed and the V-105 gas goes straight to TEE-100.
+- The tidy placed 129 icons in 27 columns and saved a new version file, `_v2.hsc`. The HYSYS process (PID) stayed the same.
+
+**Results.**
+
+| Point | Pressure | Temperature | Flow | Note |
+|---|---:|---:|---:|---|
+| One production line, inlet | 160 bar | 85 °C | 163.1 t/h | vapour fraction 0.098 |
+| Six flowline outlets | 157.3 to 158.6 bar | 85.0 °C | 163.1 t/h per line | vapour fraction 0.10 to 0.11 |
+| Six riser outlets | 156.2 to 157.5 bar | 85.0 °C | 978.5 t/h in total | |
+| HP separator V-100 | 21 bar | 77.7 °C | gas 146.0, oil 762.4, water 70.1 t/h | |
+| Stabilised crude (P-100 outlet) | 4 bar | 45.1 °C | 733.0 t/h | E-102 duty 19,655 kW |
+| Produced water (MIX-101) | 1.8 bar | 78.1 °C | 70.1 t/h | |
+| Main compressor K-102 | 70 bar | 179.5 °C | 162.9 t/h | 9,917 kW |
+| Gas injection K-103 → K-104 | 180 → 350 bar | 119.8 / 83.5 °C | 75.5 t/h | 2,824 kW, 1,879 kW |
+
+**Interpretation.** A 42-unit case with six subsea lines, three separation stages, gas compression and injection was built from words and converged. After the tidy the production lines stand in a column on the left, and separation and compression run in one line to the right, so the PFD reads in process order. Three values need fixing before the numbers can feed a design review.
+- The riser elevation of +1,700 m did not reach the solve. Each riser loses about 1.1 bar, while the hydrostatic head alone, at a mixture density of 545 kg/m³, is about 90 bar. A change request could not set pipe elevation either.
+- TEE-100 splits 50/50, so fuel gas is 75.5 t/h against a design of 4 % (about 6.0 t/h). A change request for the ratio was stopped in the copy trial.
+- Seawater injection went in as 100 kmol/h (1.8 t/h) instead of 1,650 m³/h, and the product names (Stabilised Crude, Gas Injection, Water Injection) became default names such as `P-100-Out`.
+- The pipes are adiabatic, because no ambient temperature or heat transfer coefficient was given.
 
 </details>
 
