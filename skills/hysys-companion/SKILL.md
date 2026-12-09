@@ -1,6 +1,6 @@
 ---
 name: hysys-companion
-version: "1.0.1"
+version: "1.0.2"
 description: "Use for Aspen HYSYS work through the HYSYS Companion engine on this PC: build a new case from words or a template, read and check the open case, draft and try a change on a copy, ask the owner to apply it, run studies and Dynamics on copies. Needs the HYSYS Companion app installed."
 license: Apache-2.0
 ---
@@ -48,6 +48,7 @@ in `~/.gemini/skills`: tell the user to list that folder in `~/.gemini/config/sk
 | A new case from a description | `new_case_from_words` (`new_case_wait` while it says running), `new_case_answer` if it asks, `new_case_confirm` after the user agrees if it says needs_confirm, then `request_open_new_case` |
 | Change a new case draft before opening it | `new_case_revise` (job_id, text and/or edits), then `request_open_new_case` |
 | A new case from a template | `new_case_templates`, `new_case_from_template`, then `request_open_new_case` |
+| A closed cooling-water loop from piping topology | `new_case_from_topology` (`resolution` station or full; `new_case_wait` while it says running), then `request_open_new_case` |
 | Change the open case | `change_request_create`, `change_request_params` if it needs inputs, `change_request_trial`, then `request_apply_change` |
 | Undo a change or go back | `request_revert_change`, `versions_list`, `version_diff`, `request_restore_version` |
 | Tidy the PFD icon layout | `pfd_tidy_preview` (read-only layout), then `request_pfd_tidy` (writes a new `_vN.hsc`; the original stays) |

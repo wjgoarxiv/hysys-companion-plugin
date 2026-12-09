@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/plugin-v1.0.1-7aa2f7?labelColor=16161e" alt="Plugin version 1.0.1">
+  <img src="https://img.shields.io/badge/plugin-v1.0.2-7aa2f7?labelColor=16161e" alt="Plugin version 1.0.2">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-7aa2f7?labelColor=16161e" alt="Windows 10, 11">
   <img src="https://img.shields.io/badge/license-Apache--2.0-7aa2f7?labelColor=16161e" alt="Apache-2.0">
 </p>
@@ -95,6 +95,7 @@ If the `status` tool runs and reports the open case and whether it solved, you a
 | See the open case and whether it solved | `status`, `case_overview`, `case_item` |
 | Find what is wrong | `problems` |
 | A new case from words or a template | `new_case_from_words`, `new_case_from_template` → open after approval |
+| A cooling-water loop from its piping topology | `new_case_from_topology` → open after approval |
 | Change the open case | `change_request_create` → `change_request_trial` (on a copy) → apply after approval |
 | Undo and versions | `request_revert_change`, `versions_list`, `version_diff` |
 | Tidy the PFD icon layout | `pfd_tidy_preview` → `request_pfd_tidy` (saves a new `_vN.hsc` after approval) |
@@ -102,7 +103,7 @@ If the `status` tool runs and reports the open case and whether it solved, you a
 | Dynamics | `dynamics_readiness`, `dynamics_prepare`, `request_dynamics_run` |
 | Files to share | `export_streams`, `export_report`, `export_study` |
 
-There are 50 tools. The list and the order to use them are in [`skills/hysys-companion/SKILL.md`](skills/hysys-companion/SKILL.md).
+There are 51 tools. The list and the order to use them are in [`skills/hysys-companion/SKILL.md`](skills/hysys-companion/SKILL.md).
 
 ## Case studies
 
@@ -440,7 +441,7 @@ Night change (LNG 150 t/h): vent 0, send-out 159 t/h, P-601 89.4 kW, P-602 1,178
 
 If you are an AI coding agent that was asked to install or use this plugin, this section is for you. Follow it in order and report back to the user in their language.
 
-**What this is.** A thin plugin. It holds manifests and a short skill guide only. The tools (50 of them) come from the engine of the HYSYS Companion desktop app installed on the user's Windows PC, started as a local stdio MCP server:
+**What this is.** A thin plugin. It holds manifests and a short skill guide only. The tools (51 of them) come from the engine of the HYSYS Companion desktop app installed on the user's Windows PC, started as a local stdio MCP server:
 
 ```text
 cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe" --mcp-bridge --headless
