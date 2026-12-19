@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/plugin-v1.0.2-7aa2f7?labelColor=16161e" alt="플러그인 버전 1.0.2">
+  <img src="https://img.shields.io/badge/plugin-v1.0.3-7aa2f7?labelColor=16161e" alt="플러그인 버전 1.0.3">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-7aa2f7?labelColor=16161e" alt="Windows 10, 11">
   <img src="https://img.shields.io/badge/license-Apache--2.0-7aa2f7?labelColor=16161e" alt="Apache-2.0">
 </p>
@@ -28,14 +28,14 @@
 
 ## 무엇을 하나요
 
-HYSYS Companion 앱을 설치한 PC에서, Claude Code나 Codex 같은 AI 코딩 도구가 앱의 엔진을 바로 쓰게 해 줘요. 말로 새 케이스를 만들고, 열린 케이스를 점검하고, 바꿀 내용을 사본에서 먼저 시험한 뒤 승인을 받아 적용해요. 앱 창을 열어 둘 필요는 없어요.
+HYSYS Companion 앱을 설치한 PC에서, Claude Code나 Codex 같은 AI 코딩 도구가 앱의 엔진을 바로 쓰게 해 줘요. 말로 새 케이스를 만들고, 열린 케이스를 점검하고, 바꿀 내용을 사본에서 먼저 시험한 뒤 승인을 받아 적용해요. 앱 창을 열어 둘 필요도, 앱에 AI 계정을 따로 연결할 필요도 없어요. 설계는 지금 쓰는 AI 도구가 해요.
 
 이 저장소에는 각 AI 도구가 읽는 설정 파일과 짧은 사용 안내만 들어 있어요. 실제 일은 설치된 앱의 엔진이 해요.
 
 ## 준비물
 
 1. Windows 10 또는 11과 라이선스가 있는 Aspen HYSYS
-2. [HYSYS Companion 앱](https://github.com/wjgoarxiv/hysys-companion-releases/releases/latest)을 기본 설치 폴더에 설치
+2. [HYSYS Companion 앱](https://github.com/wjgoarxiv/hysys-companion-releases/releases/latest) v0.10.69 이상을 기본 설치 폴더에 설치
 3. 아래 AI 도구 중 하나
 
 Python이나 다른 프로그램은 따로 필요 없어요.
@@ -94,7 +94,7 @@ HYSYS Companion 연결됐어? 지금 열린 케이스가 뭐야?
 |---|---|
 | 열린 케이스와 계산 상태 보기 | `status`, `case_overview`, `case_item` |
 | 문제 찾기 | `problems` |
-| 말이나 템플릿으로 새 케이스 만들기 | `new_case_from_words`, `new_case_from_template` → 승인 후 열기 |
+| 사양·말·템플릿으로 새 케이스 만들기 | `new_case_from_spec`(앱에 AI 연결 안 해도 됨), `new_case_from_words`, `new_case_from_template` → 승인 후 열기 |
 | 배관 토폴로지로 냉각수 루프 케이스 만들기 | `new_case_from_topology` → 승인 후 열기 |
 | 열린 케이스 바꾸기 | `change_request_create` → `change_request_trial`(사본에서 시험) → 승인 후 적용 |
 | 되돌리기와 버전 | `request_revert_change`, `versions_list`, `version_diff` |
@@ -103,7 +103,19 @@ HYSYS Companion 연결됐어? 지금 열린 케이스가 뭐야?
 | Dynamics | `dynamics_readiness`, `dynamics_prepare`, `request_dynamics_run` |
 | 결과 파일 | `export_streams`, `export_report`, `export_study` |
 
-도구는 모두 51개예요. 목록과 쓰는 순서는 [`skills/hysys-companion/SKILL.md`](skills/hysys-companion/SKILL.md)에 있어요.
+도구는 모두 52개예요. 목록과 쓰는 순서는 [`skills/hysys-companion/SKILL.md`](skills/hysys-companion/SKILL.md)에 있어요.
+
+### 이렇게 말해 보세요
+
+HYSYS가 꺼져 있으면 먼저 "HYSYS를 켜 줘"라고 말하세요. 새 케이스부터 해 보세요. 그 아래 문장은 새 케이스의 스트림과 장치 이름을 써요.
+
+| 해 볼 일 | 붙여 넣을 말 |
+|---|---|
+| 연결 확인 | HYSYS Companion으로 지금 열린 케이스와 계산 상태를 알려 줘. |
+| 새 케이스 (앱 AI 없이) | HYSYS Companion으로 새 케이스를 만들어 줘. 메탄 90 mol%, 에탄 10 mol% 가스 1,000 kgmole/h를 80 °C, 3,000 kPa로 받아서 쿨러로 35 °C까지 식혀 줘. 쿨러 압력 강하는 50 kPa, 물성 패키지는 Peng-Robinson. 원료 스트림 이름은 Feed, 쿨러 이름은 E-100으로 해 줘. 사본에서 수렴하면 열기 승인을 요청해 줘. |
+| 값 바꾸기 | 열린 케이스에서 Feed 온도를 90 °C로 바꿔 줘. 사본에서 먼저 풀어서 달라진 값을 보여 주고, 내가 좋다고 하면 적용 승인을 요청해 줘. |
+| 장치 추가 | E-100 뒤에 압력 강하 50 kPa인 밸브 VLV-100을 넣어 줘. 사본에서 수렴하는지 먼저 확인해 줘. |
+| 되돌리기 | 방금 적용한 변경을 되돌려 줘. |
 
 ## 운용 사례
 
@@ -479,7 +491,7 @@ TEG 25 % 감소안(40 → 30 kgmole/h, 입구 30 °C): 건조 가스 수분 65.6
 
 이 저장소를 읽고 있는 AI 코딩 에이전트라면 이 부분을 순서대로 따르고, 사용자에게는 사용자의 언어로 보고하세요. ([English](README.md#are-you-an-agent))
 
-**이 저장소는.** 얇은 플러그인이에요. 설정 파일과 짧은 스킬 안내만 들어 있어요. 도구 51개는 사용자의 Windows PC에 설치된 HYSYS Companion 데스크톱 앱의 엔진에서 나오고, 로컬 stdio MCP 서버로 실행돼요.
+**이 저장소는.** 얇은 플러그인이에요. 설정 파일과 짧은 스킬 안내만 들어 있어요. 도구 52개는 사용자의 Windows PC에 설치된 HYSYS Companion 데스크톱 앱의 엔진에서 나오고, 로컬 stdio MCP 서버로 실행돼요.
 
 ```text
 cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe" --mcp-bridge --headless
@@ -497,6 +509,8 @@ cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe
 
 - `status`를 먼저 부르세요. 거기서 알려 주는 케이스로 일하고, 파일 경로를 추측하지 마세요.
 - 어떤 도구를 언제 부를지는 `skills/hysys-companion/SKILL.md`(`hysys-companion` 스킬로 불러와져요)를 읽으세요.
+- 새 케이스는 사양을 직접 써서 `new_case_from_spec`으로 부르세요. 앱에 AI 계정이 없어도 돼요. `new_case_from_words`는 앱의 AI를 쓰고, 연결된 AI가 없으면 `in_app_ai_not_configured`를 돌려줘요.
+- 열린 케이스를 바꿀 때는 `operations`와 `parameter_ops`를 직접 써서 보내세요. 이것도 앱의 AI 계정이 필요 없어요.
 - 읽기, 점검, 사본에서 시험은 바로 실행돼요. HYSYS를 바꾸거나 케이스를 여는 일은 `request_*` 도구로, 요청만 넣어요. `request_status`로 결과를 확인해 보고하세요.
 
 **하지 말 것**
@@ -526,7 +540,8 @@ cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe
 - **앱이 꼭 있어야 해요.** 플러그인은 앱 엔진에 연결만 해요. 앱을 기본 폴더가 아닌 곳에 설치했다면 연결되지 않아요.
 - **대부분은 앱만 업데이트하면 돼요.** 도구는 앱에서 나오기 때문에 새 도구와 수정 사항은 앱 업데이트로 들어와요. 플러그인은 사용 안내나 설정이 바뀔 때만 업데이트돼요.
 - **변경 적용은 사람이 승인해요.** 원격 서버나 무인 실행에서는 적용 단계에서 멈춰요.
-- **말로 새 케이스를 설계할 때는 앱에 설정한 AI 계정을 써요.** 앱의 설정에서 AI 공급자를 먼저 연결해 두세요.
+- **앱에 AI 계정을 연결하지 않아도 돼요.** 새 케이스와 변경 내용은 지금 쓰는 AI 도구가 쓰고, 앱은 확인하고 풀어요. `new_case_from_words`만 앱에 연결한 AI 계정을 써요. 앱 v0.10.69부터 돼요.
+- **HYSYS가 계산하는 값은 직접 바꿀 수 없어요.** 어떤 지정값에서 나온 값인지 앱이 알려 주니, 그 값을 바꾸세요.
 - **HYSYS는 한 번에 한 작업만 해요.** 앱과 AI 도구가 동시에 무거운 작업을 하면 차례를 기다려요.
 - **앱을 설치하거나 업데이트하면 연결이 끊겨요.** AI 도구 세션을 다시 시작하세요.
 - WSL에서 도는 AI 도구도 Windows 쪽 앱 엔진을 띄워 쓸 수 있어요.

@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/plugin-v1.0.2-7aa2f7?labelColor=16161e" alt="Plugin version 1.0.2">
+  <img src="https://img.shields.io/badge/plugin-v1.0.3-7aa2f7?labelColor=16161e" alt="Plugin version 1.0.3">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-7aa2f7?labelColor=16161e" alt="Windows 10, 11">
   <img src="https://img.shields.io/badge/license-Apache--2.0-7aa2f7?labelColor=16161e" alt="Apache-2.0">
 </p>
@@ -28,14 +28,14 @@
 
 ## What it does
 
-On a PC with the HYSYS Companion app installed, this plugin lets an AI coding tool such as Claude Code or Codex use the app's engine directly. Build a new case from a description, check the open case, and try a change on a copy before it is approved and applied. The app window does not need to be open.
+On a PC with the HYSYS Companion app installed, this plugin lets an AI coding tool such as Claude Code or Codex use the app's engine directly. Build a new case from a description, check the open case, and try a change on a copy before it is approved and applied. The app window does not need to be open, and the app does not need an AI account of its own: your AI tool does the designing.
 
 This repository holds only the settings each AI tool reads and a short usage guide. The work is done by the engine of the installed app.
 
 ## Requirements
 
 1. Windows 10 or 11 with a licensed Aspen HYSYS
-2. The [HYSYS Companion app](https://github.com/wjgoarxiv/hysys-companion-releases/releases/latest), installed in its default folder
+2. The [HYSYS Companion app](https://github.com/wjgoarxiv/hysys-companion-releases/releases/latest), v0.10.69 or later, installed in its default folder
 3. One of the AI tools below
 
 No Python or other runtime is needed.
@@ -94,16 +94,28 @@ If the `status` tool runs and reports the open case and whether it solved, you a
 |---|---|
 | See the open case and whether it solved | `status`, `case_overview`, `case_item` |
 | Find what is wrong | `problems` |
-| A new case from words or a template | `new_case_from_words`, `new_case_from_template` → open after approval |
+| A new case from a spec, words or a template | `new_case_from_spec` (no in-app AI needed), `new_case_from_words`, `new_case_from_template` → open after approval |
 | A cooling-water loop from its piping topology | `new_case_from_topology` → open after approval |
-| Change the open case | `change_request_create` → `change_request_trial` (on a copy) → apply after approval |
+| Change the open case (values, or add, remove and replace units) | `change_request_create` → `change_request_trial` (on a copy) → apply after approval |
 | Undo and versions | `request_revert_change`, `versions_list`, `version_diff` |
 | Tidy the PFD icon layout | `pfd_tidy_preview` → `request_pfd_tidy` (saves a new `_vN.hsc` after approval) |
 | Sweeps and case matrices | `study_from_words`, `study_create_and_start`, `study_get` |
 | Dynamics | `dynamics_readiness`, `dynamics_prepare`, `request_dynamics_run` |
 | Files to share | `export_streams`, `export_report`, `export_study` |
 
-There are 51 tools. The list and the order to use them are in [`skills/hysys-companion/SKILL.md`](skills/hysys-companion/SKILL.md).
+There are 52 tools. The list and the order to use them are in [`skills/hysys-companion/SKILL.md`](skills/hysys-companion/SKILL.md).
+
+### Prompts to try
+
+If HYSYS is off, say "Start HYSYS" first. Then begin with the new case; the prompts after it use its stream and unit names.
+
+| Try | Paste this |
+|---|---|
+| Check the connection | With HYSYS Companion, tell me which case is open and whether it solved. |
+| A new case (no AI in the app) | Build a new case with HYSYS Companion. Take 1,000 kgmole/h of gas, 90 mol% methane and 10 mol% ethane, at 80 °C and 3,000 kPa, and cool it to 35 °C in a cooler with a 50 kPa pressure drop. Use Peng-Robinson, and name the feed stream Feed and the cooler E-100. If it converges on a copy, ask for approval to open it. |
+| Change a value | In the open case, set the Feed temperature to 90 °C. Solve it on a copy first and show me what moved, then ask for approval to apply it once I agree. |
+| Add a unit | Put a valve VLV-100 with a 50 kPa pressure drop after E-100. Check that it converges on a copy first. |
+| Undo | Undo the change you just applied. |
 
 ## Case studies
 
@@ -480,7 +492,7 @@ Night change (LNG 150 t/h): vent 0, send-out 159 t/h, P-601 89.4 kW, P-602 1,178
 
 If you are an AI coding agent that was asked to install or use this plugin, this section is for you. Follow it in order and report back to the user in their language.
 
-**What this is.** A thin plugin. It holds manifests and a short skill guide only. The tools (51 of them) come from the engine of the HYSYS Companion desktop app installed on the user's Windows PC, started as a local stdio MCP server:
+**What this is.** A thin plugin. It holds manifests and a short skill guide only. The tools (52 of them) come from the engine of the HYSYS Companion desktop app installed on the user's Windows PC, started as a local stdio MCP server:
 
 ```text
 cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe" --mcp-bridge --headless
@@ -498,6 +510,8 @@ cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe
 
 - Call `status` first. Work on the case it reports; never guess a file path.
 - Read `skills/hysys-companion/SKILL.md` (loaded as the `hysys-companion` skill) for which tool to call when.
+- For a new case, write the spec yourself and call `new_case_from_spec`; it needs no AI account in the app. `new_case_from_words` uses the app's own AI and answers `in_app_ai_not_configured` when there is none.
+- For a change to the open case, send `operations` and `parameter_ops` that you write; those need no AI account in the app either.
 - Reading, checking and trying a change on a copy run at once. Anything that changes HYSYS or opens a case is a `request_*` tool: it only files a request. Poll `request_status` and report the outcome.
 
 **Never**
@@ -527,7 +541,8 @@ cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe
 - **The app is required.** The plugin only connects to the app's engine. An app installed outside its default folder is not found.
 - **Updating the app is enough most of the time.** The tools come from the app, so new and fixed tools arrive with app updates. The plugin changes only when its usage guide or settings do.
 - **A person approves every change.** On a remote server or an unattended run, work stops at the apply step.
-- **Designing a new case from words uses the AI account set in the app.** Connect an AI provider in the app's settings first.
+- **The app does not need its own AI account.** Your AI tool writes the new case or the change, and the app checks and solves it. Only `new_case_from_words` uses the AI account set in the app. This needs app v0.10.69 or later.
+- **A value HYSYS calculates cannot be set.** The app says which specified value it comes from, so you can change that one instead.
 - **HYSYS does one job at a time.** If the app and an AI tool both run heavy work, one waits.
 - **Installing or updating the app drops the connection.** Restart the AI tool session.
 - AI tools running in WSL can start the app engine on the Windows side too.

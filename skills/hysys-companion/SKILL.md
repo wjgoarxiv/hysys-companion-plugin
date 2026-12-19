@@ -1,6 +1,6 @@
 ---
 name: hysys-companion
-version: "1.0.2"
+version: "1.0.3"
 description: "Use for Aspen HYSYS work through the HYSYS Companion engine on this PC: build a new case from words or a template, read and check the open case, draft and try a change on a copy, ask the owner to apply it, run studies and Dynamics on copies. Needs the HYSYS Companion app installed."
 license: Apache-2.0
 ---
@@ -45,17 +45,23 @@ in `~/.gemini/skills`: tell the user to list that folder in `~/.gemini/config/sk
 |---|---|
 | Know what is open and whether it solved | `status`, `case_overview`, `case_item` |
 | Find what is wrong | `problems` (`deep: true` re-reads the live case) |
-| A new case from a description | `new_case_from_words` (`new_case_wait` while it says running), `new_case_answer` if it asks, `new_case_confirm` after the user agrees if it says needs_confirm, then `request_open_new_case` |
-| Change a new case draft before opening it | `new_case_revise` (job_id, text and/or edits), then `request_open_new_case` |
+| A new case (no in-app AI needed) | `new_case_from_spec` with a spec you write (`new_case_wait` while it says running), `new_case_confirm` after the user agrees if it says needs_confirm, then `request_open_new_case` |
+| A new case in the user's words (needs an AI connected in the app) | `new_case_from_words`, `new_case_answer` if it asks, then as above; with no AI in the app use `new_case_from_spec` |
+| Change a new case draft before opening it | `new_case_revise` (job_id, a spec, text or edits), then `request_open_new_case` |
 | A new case from a template | `new_case_templates`, `new_case_from_template`, then `request_open_new_case` |
 | A closed cooling-water loop from piping topology | `new_case_from_topology` (`resolution` station or full; `new_case_wait` while it says running), then `request_open_new_case` |
-| Change the open case | `change_request_create`, `change_request_params` if it needs inputs, `change_request_trial`, then `request_apply_change` |
+| Change the open case | `change_request_create` (text, or operations you write, which need no in-app AI), `change_request_params` if it needs inputs, `change_request_trial`, then `request_apply_change` |
 | Undo a change or go back | `request_revert_change`, `versions_list`, `version_diff`, `request_restore_version` |
 | Tidy the PFD icon layout | `pfd_tidy_preview` (read-only layout), then `request_pfd_tidy` (writes a new `_vN.hsc`; the original stays) |
 | A sweep or a case matrix | `studies_catalog`, `study_from_words`, `study_create_and_start`, `study_get` |
 | Dynamics | `dynamics_readiness`, `dynamics_prepare`, `request_open_dynamics_case`, `request_dynamics_run`, `dynamics_run_figure` |
 | A file to share | `export_streams`, `export_report`, `export_study` |
 | Start HYSYS | `hysys_launch` |
+
+Design new cases and changes yourself: the app does not need an AI account of its own. If a tool says no
+in-app AI is configured, write the spec and call `new_case_from_spec`; do not send the user to the
+app's settings for that. The copy check needs HYSYS running: if it is off, call `hysys_launch` first. A value HYSYS calculates is refused with the specified value it comes from:
+tell the user, and offer to change that one.
 
 A structural change (adding or removing a unit) stops in `needs_confirm`: explain it to the
 user, then call `change_request_confirm` before asking to apply.
