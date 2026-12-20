@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/plugin-v1.0.3-7aa2f7?labelColor=16161e" alt="플러그인 버전 1.0.3">
+  <img src="https://img.shields.io/badge/plugin-v1.0.4-7aa2f7?labelColor=16161e" alt="플러그인 버전 1.0.4">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-7aa2f7?labelColor=16161e" alt="Windows 10, 11">
   <img src="https://img.shields.io/badge/license-Apache--2.0-7aa2f7?labelColor=16161e" alt="Apache-2.0">
 </p>

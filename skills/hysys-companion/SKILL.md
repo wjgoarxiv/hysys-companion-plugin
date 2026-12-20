@@ -1,6 +1,6 @@
 ---
 name: hysys-companion
-version: "1.0.3"
+version: "1.0.4"
 description: "Use for Aspen HYSYS work through the HYSYS Companion engine on this PC: build a new case from words or a template, read and check the open case, draft and try a change on a copy, ask the owner to apply it, run studies and Dynamics on copies. Needs the HYSYS Companion app installed."
 license: Apache-2.0
 ---
