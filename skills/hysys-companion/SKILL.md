@@ -34,8 +34,8 @@ in `~/.gemini/skills`: tell the user to list that folder in `~/.gemini/config/sk
 - Call `status` first. Work on the case it reports; never guess a file path.
 - Reading, checking and trying things on a copy run at once.
 - Anything that changes HYSYS is only a request (`request_*`). The owner approves it in a
-  window on their screen. You cannot approve, and you must not ask the user to type a code or
-  click for you. Poll `request_status` and report the outcome.
+  window on their screen. You cannot approve; never ask the user to type a code, click for you
+  or report approval. Repeat `request_status` until it ends.
 - If a tool returns questions, ask the user, then pass the answers back. Do not invent values.
 - Keep the user's words for units and numbers; say which values the engine chose.
 

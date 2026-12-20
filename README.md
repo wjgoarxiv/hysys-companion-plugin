@@ -512,7 +512,7 @@ cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe
 - Read `skills/hysys-companion/SKILL.md` (loaded as the `hysys-companion` skill) for which tool to call when.
 - For a new case, write the spec yourself and call `new_case_from_spec`; it needs no AI account in the app. `new_case_from_words` uses the app's own AI and answers `in_app_ai_not_configured` when there is none.
 - For a change to the open case, send `operations` and `parameter_ops` that you write; those need no AI account in the app either.
-- Reading, checking and trying a change on a copy run at once. Anything that changes HYSYS or opens a case is a `request_*` tool: it only files a request. Poll `request_status` and report the outcome.
+- Reading, checking and trying a change on a copy run at once. Anything that changes HYSYS or opens a case is a `request_*` tool: it only files a request and waits for the owner. While it is pending or running, call `request_status` again, then go on. Do not ask the user to report the approval.
 
 **Never**
 

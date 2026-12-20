@@ -511,7 +511,7 @@ cmd.exe /d /c call "%LOCALAPPDATA%\Programs\HYSYS AI Companion\hysys-sidecar.exe
 - 어떤 도구를 언제 부를지는 `skills/hysys-companion/SKILL.md`(`hysys-companion` 스킬로 불러와져요)를 읽으세요.
 - 새 케이스는 사양을 직접 써서 `new_case_from_spec`으로 부르세요. 앱에 AI 계정이 없어도 돼요. `new_case_from_words`는 앱의 AI를 쓰고, 연결된 AI가 없으면 `in_app_ai_not_configured`를 돌려줘요.
 - 열린 케이스를 바꿀 때는 `operations`와 `parameter_ops`를 직접 써서 보내세요. 이것도 앱의 AI 계정이 필요 없어요.
-- 읽기, 점검, 사본에서 시험은 바로 실행돼요. HYSYS를 바꾸거나 케이스를 여는 일은 `request_*` 도구로, 요청만 넣어요. `request_status`로 결과를 확인해 보고하세요.
+- 읽기, 점검, 사본에서 시험은 바로 실행돼요. HYSYS를 바꾸거나 케이스를 여는 일은 `request_*` 도구로, 요청을 넣고 승인을 기다려요. 아직 대기 중이거나 실행 중이면 `request_status`를 다시 부른 뒤 이어서 진행하세요. 사용자에게 승인했는지 알려 달라고 하지 마세요.
 
 **하지 말 것**
 
